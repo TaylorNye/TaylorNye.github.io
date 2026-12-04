@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research · Taylor Nye, Ph.D.</title>
+  <meta name="description" content="Taylor Nye studies how bacterial pathogens control their virulence genes, to find regulators of virulence factor expression and build antibiotic-sparing therapeutics for drug-resistant infections.">
+  <meta name="theme-color" content="#fdfcfb">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 16 C6 12 4 20 1 16' fill='none' stroke='%239b1b30' stroke-width='1.6' stroke-linecap='round'/%3E%3Crect x='8' y='10' width='22' height='12' rx='6' fill='%23f6e6e9' stroke='%239b1b30' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <canvas id="bacterium" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <div class="page container">
+    <header class="masthead">
+      <a class="wordmark" href="./">Taylor Nye<span class="degree">, Ph.D.</span></a>
+      <nav aria-label="Main">
+        <ul class="tabs nav nav-underline">
+          <li class="nav-item"><a class="nav-link" href="./">Welcome</a></li>
+          <li class="nav-item"><a class="nav-link active" href="research.html" aria-current="page">Research</a></li>
+          <li class="nav-item"><a class="nav-link" href="publications.html">Publications</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Me</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="content">
+      <h1 class="page-title">Research</h1>
+      <p class="lede">
+        I am interested in how bacterial pathogens control their virulence genes, specifically in identifying novel regulators of virulence factor expression, and using that knowledge to create antibiotic-sparing therapeutics to treat drug-resistant infectious diseases.
+      </p>
+
+      <section class="section-rule prose split" aria-labelledby="regulators-heading">
+        <h2 id="regulators-heading">Finding the regulators of virulence</h2>
+        <p>
+          At Washington University I developed CaTNAPP, a Cas9-assisted method
+          for identifying the proteins bound to a specific locus in bacteria. I am
+          using it to study ArcA-dependent regulation of type&nbsp;1 pili in
+          uropathogenic <i>E.&nbsp;coli</i>.
+        </p>
+        <p>
+          I am also principal investigator of a Bay Area Lyme Foundation grant to
+          identify the protein regulators that govern outer surface protein
+          composition and antigenic variation in <i>Borrelia burgdorferi</i>.
+        </p>
+      </section>
+
+      <section class="section prose split" aria-labelledby="resistance-heading">
+        <h2 id="resistance-heading">New treatments for drug&#8209;resistant infections</h2>
+        <p>
+          As a postdoctoral fellow I managed an international collaboration with the
+          biopharmaceutical start-up QureTech Biology in Umeå, Sweden, to develop a new
+          class of ring-fused 2&#8209;pyridone antibiotics active against
+          multidrug-resistant bacteria.
+        </p>
+        <p>
+          I also led a team of physicians, clinical coordinators and technicians
+          building a third-generation sequencing pipeline to detect antibiotic
+          resistance genes in uropathogens from long-term catheterized patients.
+        </p>
+      </section>
+
+      <section class="section prose split" aria-labelledby="methylation-heading">
+        <h2 id="methylation-heading">Where it started: DNA methylation</h2>
+        <p>
+          At the University of Michigan, as an undergraduate and then an NSF
+          predoctoral fellow, I identified the DNA methylome of
+          <i>Bacillus subtilis</i> and characterized how DNA modifications
+          regulate gene expression in Gram-positive bacteria, including virulence
+          in <i>Streptococcus pyogenes</i>.
+        </p>
+      </section>
+
+      <section class="section split" aria-labelledby="funding-heading">
+        <h2 id="funding-heading">Funding</h2>
+        <dl class="dated row mb-0">
+          <dt class="col-sm-3">2026–2027</dt>
+          <dd class="col-sm-9">Bay Area Lyme Foundation Research Grant, Principal Investigator <span class="where">· Regulators of <i>B.&nbsp;burgdorferi</i> outer surface protein composition and antigenic variation</span></dd>
+          <dt class="col-sm-3">2022–2023</dt>
+          <dd class="col-sm-9">W.&nbsp;M. Keck Postdoctoral Fellowship in Molecular Medicine</dd>
+          <dt class="col-sm-3">2020–2022</dt>
+          <dd class="col-sm-9">NIH T32 Training Grant <span class="where">· Infectious Disease/Basic Microbial Pathogenic Mechanisms</span></dd>
+          <dt class="col-sm-3">2015–2018</dt>
+          <dd class="col-sm-9">National Science Foundation Graduate Research Fellowship</dd>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="site-footer d-flex flex-wrap justify-content-between gap-2">
+      <p><a href="CV.pdf">CV (PDF)</a> · <a href="mailto:nyet@wustl.edu">nyet@wustl.edu</a></p>
+      <p id="motion-note" hidden>Behind this page, an <i>E.&nbsp;coli</i> cell swims by run-and-tumble. <button type="button" id="motion-toggle" class="motion-toggle btn btn-link p-0 align-baseline">Pause the bacterium</button></p>
+    </footer>
+  </div>
+
+  <script type="module" src="assets/js/bacterium.js"></script>
+<!-- site-comments: loads only locally, on share links, or on Netlify deploy previews (never in production), with a "this is a preview" bar. Press C to comment. See ~/repos/site-comments -->
+<script>
+(function () {
+  var h = location.hostname.toLowerCase();
+  var local = /^(localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+|[a-z0-9-]+\.local)$/;
+  var src;
+  if (/^[a-z0-9-]+--[a-z0-9-]+\.netlify\.app$/.test(h)) src = "https://comments.kev.tools/comments.js";
+  else if (/\.trycloudflare\.com$/.test(h)) src = location.origin + "/__site-comments/comments.js";
+  else if (local.test(h)) src = "http://" + h + ":4545/comments.js";
+  else return;
+  var s = document.createElement("script");
+  s.src = src;
+  s.setAttribute("data-site", "taylornye");
+  s.setAttribute("data-preview-bar", "true");
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>

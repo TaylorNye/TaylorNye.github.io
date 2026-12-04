@@ -53,6 +53,7 @@
   --step--1: 0.875rem;
   --step-0: clamp(1.0625rem, 0.98rem + 0.3vw, 1.1875rem);
   --step-1: clamp(1.25rem, 1.12rem + 0.5vw, 1.4375rem);
+  --step-3: clamp(2.125rem, 1.5rem + 2.4vw, 3.25rem);
   --step-4: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
 
   --space-1: 0.5rem;
@@ -84,6 +85,8 @@ html {
 }
 
 body {
+  color: var(--ink);
+  background-color: var(--paper);
   font-optical-sizing: auto;
   font-kerning: normal;
   text-rendering: optimizeLegibility;
@@ -111,15 +114,47 @@ body {
 .page {
   position: relative;
   z-index: 1;
-  padding-top: clamp(4.5rem, 24vh, 15rem);
+  padding-top: var(--space-4);
   padding-bottom: var(--space-5);
 }
-.page > .row > [class*="col-"] {
-  max-width: 40rem;
+/* One centered page, ~1100px wide. Text keeps a readable measure inside it. */
+.page.container {
+  --page-max: 70rem;
+  --side: 13rem;
+  --measure: 42rem;
+  max-width: var(--page-max);
+}
+.intro,
+.lede,
+.prose > p,
+.key {
+  max-width: var(--measure);
+}
+
+/* Split section: heading (or photo) in a side column, content beside it. */
+@media (min-width: 992px) {
+  .split {
+    display: grid;
+    grid-template-columns: var(--side) minmax(0, var(--measure));
+    column-gap: var(--space-5);
+    align-items: start;
+  }
+  .split > * {
+    grid-column: 2;
+  }
+  .split > h2,
+  .split > picture {
+    grid-column: 1;
+    grid-row: 1 / span 20;
+  }
+  .split > h2 {
+    margin-bottom: 0;
+  }
 }
 
 h1,
 h2 {
+  color: var(--ink);
   font-weight: 500;
   text-wrap: balance;
   margin: 0;
@@ -208,10 +243,87 @@ a:hover {
   flex: none;
 }
 
-.research {
-  margin-top: var(--space-6);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--rule);
+/* Masthead: wordmark and the four tabs, on every page. */
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  padding-bottom: 0;
+  border-bottom: 1px solid var(--rule);
+}
+.wordmark {
+  font-size: var(--step-0);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  text-decoration: none;
+  padding-bottom: 0.6rem;
+}
+.wordmark:hover {
+  color: var(--ink);
+}
+.wordmark .degree {
+  font-weight: 400;
+}
+.masthead nav {
+  margin-left: auto;
+}
+.tabs {
+  --bs-nav-link-padding-y: 0.6rem;
+  --bs-nav-link-font-size: 1rem;
+  --bs-nav-link-font-weight: 400;
+  --bs-nav-link-color: var(--ink-2);
+  --bs-nav-link-hover-color: var(--accent);
+  --bs-nav-underline-gap: 1.5rem;
+  --bs-nav-underline-border-width: 2px;
+  --bs-nav-underline-link-active-color: var(--ink);
+  font-family: var(--sans);
+  margin-bottom: -1px;
+}
+.tabs .nav-link {
+  text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.tabs .nav-link:hover,
+.tabs .nav-link:focus-visible {
+  border-bottom-color: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.tabs .nav-link.active {
+  font-weight: 500;
+  border-bottom-color: var(--accent);
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--space-1);
+  left: var(--space-1);
+  z-index: 2;
+  padding: 0.4rem 0.75rem;
+  background: var(--paper);
+  font-family: var(--sans);
+  font-size: var(--step--1);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* Welcome: the name still opens the page, a little below the tabs. */
+.intro {
+  padding-top: clamp(2.5rem, 8vh, 4rem);
+}
+
+.page-title {
+  margin-top: var(--space-5);
+  font-size: var(--step-3);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 60;
+}
+.page-title + .lede {
+  margin-top: var(--space-3);
 }
 
 h2 {
@@ -220,35 +332,187 @@ h2 {
   margin-bottom: var(--space-3);
 }
 
-.research p {
+.section-rule {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+.section {
+  margin-top: var(--space-5);
+}
+
+.prose p {
   margin: 0 0 var(--space-3);
   text-wrap: pretty;
 }
-.research p:last-child {
+.prose p:last-child {
   margin-bottom: 0;
 }
 
-.training {
-  margin-top: var(--space-5);
-}
-.training dl {
+/* Dated list: training, funding, honors, mentorship. */
+.dated {
   --bs-gutter-y: 0.6rem;
 }
-.training dt {
+.dated dt {
   font-family: var(--sans);
   font-size: var(--step--1);
+  font-weight: 400;
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
   padding-top: 0.2em;
 }
-.training dd {
+.dated dd {
   margin-bottom: 0;
 }
-.training .where {
+.where {
   color: var(--ink-2);
 }
 
-footer {
+/* Welcome: recent highlights. */
+.highlights-heading {
+  font-size: var(--step--1);
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin: 0 0 var(--space-3);
+}
+.highlights {
+  margin-bottom: 0;
+}
+.highlights p {
+  margin: 0;
+}
+.highlights .when {
+  font-family: var(--sans);
+  font-size: var(--step--1);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.highlights .when cite {
+  font-style: italic;
+}
+.highlights .what {
+  margin-top: 0.25rem;
+  text-wrap: pretty;
+}
+.highlights .what a {
+  color: var(--ink);
+  font-weight: 600;
+}
+.highlights .what a:hover {
+  color: var(--accent-ink);
+}
+
+/* Publications */
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: var(--space-3) 0 0;
+  font-family: var(--sans);
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+.key u,
+.pubs u {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.pub-year {
+  margin-top: var(--space-4);
+}
+.pub-year.section-rule {
+  margin-top: var(--space-4);
+}
+.pub-year h2 {
+  font-family: var(--sans);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: var(--space-2);
+}
+.pubs {
+  margin: 0;
+  padding-left: 2.25rem;
+}
+@media (min-width: 992px) {
+  .pubs {
+    margin-left: -2.25rem;
+  }
+  .pub-year h2 {
+    padding-top: 0.3em;
+  }
+}
+.pubs li {
+  margin-bottom: var(--space-3);
+  padding-left: 0.25rem;
+  text-wrap: pretty;
+}
+.pubs li:last-child {
+  margin-bottom: 0;
+}
+.pubs li::marker {
+  font-family: var(--sans);
+  font-size: var(--step--1);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.pubs .me {
+  font-weight: 600;
+}
+.pubs .title {
+  color: var(--ink);
+}
+.pubs cite {
+  font-style: italic;
+}
+.pubs .doi {
+  font-family: var(--sans);
+  font-size: var(--step--1);
+  overflow-wrap: anywhere;
+}
+.pubs .status {
+  color: var(--ink-2);
+}
+
+/* About */
+.profile {
+  margin-top: var(--space-5);
+}
+.profile picture {
+  display: block;
+  max-width: 13rem;
+  margin-bottom: var(--space-4);
+}
+@media (min-width: 992px) {
+  .profile picture {
+    margin-bottom: 0;
+  }
+}
+.profile .page-title {
+  margin-top: 0;
+}
+.profile .role {
+  margin: var(--space-3) 0 0;
+}
+.headshot {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 3px;
+  background: var(--accent-wash);
+}
+.bio {
+  margin-top: var(--space-4);
+}
+
+.site-footer {
   margin-top: var(--space-6);
   padding-top: var(--space-3);
   border-top: 1px solid var(--rule);
@@ -256,7 +520,7 @@ footer {
   font-size: var(--step--1);
   color: var(--ink-2);
 }
-footer p {
+.site-footer p {
   margin: 0;
 }
 
@@ -275,13 +539,33 @@ footer p {
 
 @media (max-width: 40rem) {
   .page {
-    padding-top: 3.5rem;
+    padding-top: var(--space-2);
   }
-  .training dt {
+  .masthead nav {
+    margin-left: 0;
+  }
+  .tabs {
+    --bs-nav-underline-gap: 1.1rem;
+  }
+  .intro {
+    padding-top: var(--space-4);
+  }
+  .dated dt {
     padding-top: 0;
   }
-  .training dd {
+  .dated dd {
     margin-bottom: 0.6rem;
+  }
+  .pubs {
+    padding-left: 1.75rem;
+  }
+}
+
+
+@media (max-width: 24rem) {
+  .tabs {
+    --bs-nav-underline-gap: 0.75rem;
+    --bs-nav-link-font-size: var(--step--1);
   }
 }
 

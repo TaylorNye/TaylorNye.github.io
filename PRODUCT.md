@@ -16,7 +16,7 @@ Primary: faculty hiring committees and principal investigators evaluating Taylor
 
 ## Product Purpose
 
-A personal academic homepage for Taylor Nye, Ph.D., Senior Research Scientist in Molecular Microbiology and Microbial Pathogenesis at Washington University School of Medicine in St. Louis. It identifies her, summarizes her research program, and links to her CV. Success means a visitor leaves with a clear picture of her research and opens the CV.
+A personal academic website for Taylor Nye, Ph.D., Senior Research Scientist in Molecular Microbiology and Microbial Pathogenesis at Washington University School of Medicine in St. Louis. It identifies her, describes her research program, lists her publications, introduces her, and links to her CV. Success means a visitor leaves with a clear picture of her research and opens the CV.
 
 ## Positioning
 
@@ -28,8 +28,9 @@ Visitors are evaluating an academic candidate, usually on a desktop next to othe
 
 ## Capabilities and Constraints
 
-- Single homepage: name, title and affiliation, a short research summary drawn from the CV, a CV link, and a contact email.
-- Every factual claim on the site must come from CV.pdf. Do not invent research descriptions, metrics, or affiliations.
+- Four pages with shared tabs, laid out like a university lab site: Welcome (index.html: name, position, intro, CV link, email), Research (research.html), Publications (publications.html: all papers from the CV, newest first, DOIs linked) and About Me (about.html: headshot, bio, training, honors, mentorship).
+- The Research page opens with Taylor's research statement, verbatim: "I am interested in how bacterial pathogens control their virulence genes, specifically in identifying novel regulators of virulence factor expression, and using that knowledge to create antibiotic-sparing therapeutics to treat drug-resistant infectious diseases."
+- Every factual claim on the site must come from CV.pdf or Taylor's own research statement. Do not invent research descriptions, metrics, or affiliations.
 - Contact: the public email is nyet@wustl.edu (listed on the CV). Do not publish the phone number on the site.
 - The README.md is kept for the GitHub repo view; index.html is the site.
 
@@ -41,7 +42,8 @@ Visitors are evaluating an academic candidate, usually on a desktop next to othe
 
 - CV.pdf: full CV (education, research experience, grants, 19 publications, presentations, awards, mentorship).
 - CV-qr-code.png: QR code linking to the CV.
-- No headshot, lab photos, or testimonials are on hand. Do not fabricate them.
+- assets/img/headshot-640.jpg and .webp: Taylor's headshot, used on the About Me page.
+- No lab photos or testimonials are on hand. Do not fabricate them.
 
 ## Product Principles
 
