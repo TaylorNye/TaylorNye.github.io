@@ -1,0 +1,587 @@
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("../fonts/source-serif-4-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("../fonts/source-serif-4-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("../fonts/source-serif-4-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("../fonts/source-serif-4-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #fdfcfb;
+  --ink: #1b1917;
+  --ink-2: #5d5754;
+  --rule: #e7e1de;
+  --accent: #9b1b30;
+  --accent-ink: #7a1325;
+  --accent-wash: #f6e6e9;
+
+  /* Gram-negative cells stain pink: the bacterium borrows the accent, faintly. */
+  --cell-fill: rgba(246, 230, 233, 0.72);
+  --cell-line: #e6cfd4;
+  --cell-flagellum: #dfc4ca;
+  --cell-core: #eed9de;
+
+  --serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0: clamp(1.0625rem, 0.98rem + 0.3vw, 1.1875rem);
+  --step-1: clamp(1.25rem, 1.12rem + 0.5vw, 1.4375rem);
+  --step-3: clamp(2.125rem, 1.5rem + 2.4vw, 3.25rem);
+  --step-4: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6.5rem;
+}
+
+/* Bootstrap 5 theme: map its variables onto the page's palette and type. */
+:root {
+  --bs-body-bg: var(--paper);
+  --bs-body-color: var(--ink);
+  --bs-body-font-family: var(--serif);
+  --bs-body-font-size: var(--step-0);
+  --bs-body-line-height: 1.6;
+  --bs-secondary-color: var(--ink-2);
+  --bs-border-color: var(--rule);
+  --bs-link-color: var(--accent);
+  --bs-link-color-rgb: 155, 27, 48;
+  --bs-link-hover-color: var(--accent-ink);
+  --bs-link-hover-color-rgb: 122, 19, 37;
+  --bs-focus-ring-color: rgba(155, 27, 48, 0.35);
+}
+
+html {
+  scrollbar-color: var(--rule) var(--paper);
+}
+
+body {
+  color: var(--ink);
+  background-color: var(--paper);
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent-wash);
+  color: var(--accent-ink);
+}
+
+#bacterium {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#bacterium.is-ready {
+  opacity: 1;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-5);
+}
+/* One centered page, ~1100px wide. Text keeps a readable measure inside it. */
+.page.container {
+  --page-max: 70rem;
+  --side: 13rem;
+  --measure: 42rem;
+  max-width: var(--page-max);
+}
+.intro,
+.lede,
+.prose > p,
+.key {
+  max-width: var(--measure);
+}
+
+/* Split section: heading (or photo) in a side column, content beside it. */
+@media (min-width: 992px) {
+  .split {
+    display: grid;
+    grid-template-columns: var(--side) minmax(0, var(--measure));
+    column-gap: var(--space-5);
+    align-items: start;
+  }
+  .split > * {
+    grid-column: 2;
+  }
+  .split > h2,
+  .split > .split-side,
+  .split > picture {
+    grid-column: 1;
+    grid-row: 1 / span 20;
+  }
+  .split > h2 {
+    margin-bottom: 0;
+  }
+}
+
+h1,
+h2 {
+  color: var(--ink);
+  font-weight: 500;
+  text-wrap: balance;
+  margin: 0;
+}
+
+h1 {
+  text-wrap: wrap;
+  font-size: var(--step-4);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-variation-settings: "opsz" 60;
+}
+
+.degree {
+  font-weight: 300;
+  color: var(--ink-2);
+}
+
+.role {
+  margin: var(--space-3) 0 0;
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.role strong {
+  display: block;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.lede {
+  margin: var(--space-4) 0 0;
+  font-size: var(--step-1);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.actions {
+  font-family: var(--sans);
+  font-size: 1rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+a:hover {
+  color: var(--accent-ink);
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.cv {
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-bg: var(--accent-ink);
+  --bs-btn-hover-border-color: var(--accent-ink);
+  --bs-btn-active-bg: var(--accent-ink);
+  --bs-btn-active-border-color: var(--accent-ink);
+  --bs-btn-focus-shadow-rgb: 155, 27, 48;
+  --bs-btn-font-family: var(--sans);
+  --bs-btn-font-weight: 600;
+  --bs-btn-font-size: 1rem;
+  --bs-btn-padding-x: 1.15rem;
+  --bs-btn-padding-y: 0.7rem;
+  --bs-btn-border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+}
+.cv:active {
+  transform: translateY(1px);
+}
+.cv svg {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+
+/* Masthead: wordmark and the four tabs, on every page. */
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  padding-bottom: 0;
+  border-bottom: 1px solid var(--rule);
+}
+.wordmark {
+  font-size: var(--step-0);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  text-decoration: none;
+  padding-bottom: 0.6rem;
+}
+.wordmark:hover {
+  color: var(--ink);
+}
+.wordmark .degree {
+  font-weight: 400;
+}
+.masthead nav {
+  margin-left: auto;
+}
+.tabs {
+  --bs-nav-link-padding-y: 0.6rem;
+  --bs-nav-link-font-size: 1rem;
+  --bs-nav-link-font-weight: 400;
+  --bs-nav-link-color: var(--ink-2);
+  --bs-nav-link-hover-color: var(--accent);
+  --bs-nav-underline-gap: 1.5rem;
+  --bs-nav-underline-border-width: 2px;
+  --bs-nav-underline-link-active-color: var(--ink);
+  font-family: var(--sans);
+  margin-bottom: -1px;
+}
+.tabs .nav-link {
+  text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.tabs .nav-link:hover,
+.tabs .nav-link:focus-visible {
+  border-bottom-color: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.tabs .nav-link.active {
+  font-weight: 500;
+  border-bottom-color: var(--accent);
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--space-1);
+  left: var(--space-1);
+  z-index: 2;
+  padding: 0.4rem 0.75rem;
+  background: var(--paper);
+  font-family: var(--sans);
+  font-size: var(--step--1);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* Welcome: the name still opens the page, a little below the tabs. */
+.intro {
+  padding-top: clamp(2.5rem, 8vh, 4rem);
+}
+
+.page-title {
+  margin-top: var(--space-5);
+  font-size: var(--step-3);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 60;
+}
+.page-title + .lede {
+  margin-top: var(--space-3);
+}
+
+h2 {
+  font-size: var(--step-1);
+  letter-spacing: -0.01em;
+  margin-bottom: var(--space-3);
+}
+
+.section-rule {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+.section {
+  margin-top: var(--space-5);
+}
+
+.prose p {
+  margin: 0 0 var(--space-3);
+  text-wrap: pretty;
+}
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* Dated list: training, funding, honors, mentorship. */
+.dated {
+  --bs-gutter-y: 0.6rem;
+}
+.dated dt {
+  font-family: var(--sans);
+  font-size: var(--step--1);
+  font-weight: 400;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.2em;
+}
+.dated dd {
+  margin-bottom: 0;
+}
+.where {
+  color: var(--ink-2);
+}
+
+/* Welcome: recent highlights. */
+.highlights-heading {
+  font-size: var(--step--1);
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin: 0 0 var(--space-3);
+}
+.highlights {
+  margin-bottom: 0;
+}
+.highlights p {
+  margin: 0;
+}
+.highlights .when {
+  font-family: var(--sans);
+  font-size: var(--step--1);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.highlights .when cite {
+  font-style: italic;
+}
+.highlights .what {
+  margin-top: 0.25rem;
+  text-wrap: pretty;
+}
+.highlights .what a {
+  color: var(--ink);
+  font-weight: 600;
+}
+.highlights .what a:hover {
+  color: var(--accent-ink);
+}
+
+/* Publications */
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: var(--space-3) 0 0;
+  font-family: var(--sans);
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+.key u,
+.pubs u {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.pub-year {
+  margin-top: var(--space-4);
+}
+.pub-year.section-rule {
+  margin-top: var(--space-4);
+}
+.pub-year h2 {
+  font-family: var(--sans);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: var(--space-2);
+}
+.pubs {
+  margin: 0;
+  padding-left: 2.25rem;
+}
+@media (min-width: 992px) {
+  .pubs {
+    margin-left: -2.25rem;
+  }
+  .pub-year h2 {
+    padding-top: 0.3em;
+  }
+}
+.pubs li {
+  margin-bottom: var(--space-3);
+  padding-left: 0.25rem;
+  text-wrap: pretty;
+}
+.pubs li:last-child {
+  margin-bottom: 0;
+}
+.pubs li::marker {
+  font-family: var(--sans);
+  font-size: var(--step--1);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.pubs .me {
+  font-weight: 600;
+}
+.pubs .title {
+  color: var(--ink);
+}
+.pubs cite {
+  font-style: italic;
+}
+.pubs .doi {
+  font-family: var(--sans);
+  font-size: var(--step--1);
+  overflow-wrap: anywhere;
+}
+.pubs .status {
+  color: var(--ink-2);
+}
+
+/* About */
+.profile {
+  margin-top: var(--space-5);
+}
+.profile picture {
+  display: block;
+  max-width: 13rem;
+  margin-bottom: var(--space-4);
+}
+@media (min-width: 992px) {
+  .profile picture {
+    margin-bottom: 0;
+  }
+}
+.profile .page-title {
+  margin-top: 0;
+}
+.profile .role {
+  margin: var(--space-3) 0 0;
+}
+.split-side {
+  background: var(--paper); /* gives .side-logo's multiply blend a backdrop */
+}
+.side-logo {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: var(--space-3) 0 var(--space-4);
+  mix-blend-mode: multiply; /* JPG has a white box; blend it into the paper */
+}
+.headshot {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 3px;
+  background: var(--accent-wash);
+}
+.bio {
+  margin-top: var(--space-4);
+}
+
+.site-footer {
+  margin-top: var(--space-6);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+.site-footer p {
+  margin: 0;
+}
+
+.motion-toggle {
+  --bs-btn-font-size: inherit;
+  --bs-btn-color: var(--accent);
+  --bs-btn-hover-color: var(--accent-ink);
+  --bs-btn-active-color: var(--accent-ink);
+  font-family: inherit;
+  line-height: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  vertical-align: baseline;
+}
+
+@media (max-width: 40rem) {
+  .page {
+    padding-top: var(--space-2);
+  }
+  .masthead nav {
+    margin-left: 0;
+  }
+  .tabs {
+    --bs-nav-underline-gap: 1.1rem;
+  }
+  .intro {
+    padding-top: var(--space-4);
+  }
+  .dated dt {
+    padding-top: 0;
+  }
+  .dated dd {
+    margin-bottom: 0.6rem;
+  }
+  .pubs {
+    padding-left: 1.75rem;
+  }
+}
+
+
+@media (max-width: 24rem) {
+  .tabs {
+    --bs-nav-underline-gap: 0.75rem;
+    --bs-nav-link-font-size: var(--step--1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #bacterium {
+    transition: none;
+  }
+}

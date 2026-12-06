@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T00:00:00Z",
+  "title": "Design System: Taylor Nye, Ph.D.",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Gram Stain Crimson",
+        "canonical": "oklch(45.1% 0.162 18.7)",
+        "tonalRamp": [
+          "#190405",
+          "#450e14",
+          "#771926",
+          "#a92b3b",
+          "#d1515b",
+          "#ea8286",
+          "#fbb4b4",
+          "#ffe4e4"
+        ]
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "Dried Crimson",
+        "canonical": "oklch(37.9% 0.136 18.0)",
+        "tonalRamp": [
+          "#170506",
+          "#411418",
+          "#70242c",
+          "#a03943",
+          "#c65c63",
+          "#e0898c",
+          "#f3b7b8",
+          "#ffe6e6"
+        ]
+      },
+      "accent-wash": {
+        "role": "primary",
+        "displayName": "Crimson Wash",
+        "canonical": "oklch(93.9% 0.018 4.5)",
+        "tonalRamp": [
+          "#0d0a0b",
+          "#292324",
+          "#493f41",
+          "#6b5d60",
+          "#8c7e81",
+          "#ada2a4",
+          "#cfc7c8",
+          "#f1edee"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Bench Paper",
+        "canonical": "oklch(99.2% 0.002 67.8)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424241",
+          "#626160",
+          "#838281",
+          "#a5a5a4",
+          "#c9c9c8",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Lab Ink",
+        "canonical": "oklch(21.5% 0.005 67.6)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262524",
+          "#434240",
+          "#63615e",
+          "#84827f",
+          "#a7a4a2",
+          "#cac9c7",
+          "#efeeed"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Pencil Grey",
+        "canonical": "oklch(46.1% 0.009 48.5)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#272423",
+          "#45413f",
+          "#66605d",
+          "#87817e",
+          "#a9a4a1",
+          "#ccc8c6",
+          "#f0eeed"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(91.4% 0.008 48.6)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#272423",
+          "#45413f",
+          "#65605d",
+          "#86817e",
+          "#a8a4a2",
+          "#cbc8c7",
+          "#efeeed"
+        ]
+      },
+      "cell-fill": {
+        "role": "tertiary",
+        "displayName": "Cytoplasm",
+        "canonical": "rgba(246, 230, 233, 0.72)",
+        "tonalRamp": [
+          "#0d0a0b",
+          "#292324",
+          "#493f41",
+          "#6b5d60",
+          "#8c7e81",
+          "#ada2a4",
+          "#cfc7c8",
+          "#f1edee"
+        ]
+      },
+      "cell-line": {
+        "role": "tertiary",
+        "displayName": "Membrane",
+        "canonical": "oklch(87.5% 0.026 2.8)",
+        "tonalRamp": [
+          "#0e0a0b",
+          "#2b2224",
+          "#4c3e41",
+          "#6f5b60",
+          "#917c81",
+          "#b1a0a4",
+          "#d1c6c8",
+          "#f3edee"
+        ]
+      },
+      "cell-flagellum": {
+        "role": "tertiary",
+        "displayName": "Flagellum",
+        "canonical": "oklch(84.5% 0.031 2.7)",
+        "tonalRamp": [
+          "#0e0a0b",
+          "#2c2224",
+          "#4e3d41",
+          "#715a5f",
+          "#937b80",
+          "#b39fa3",
+          "#d3c5c8",
+          "#f3ecee"
+        ]
+      },
+      "cell-core": {
+        "role": "tertiary",
+        "displayName": "Nucleoid",
+        "canonical": "oklch(90.4% 0.024 1.4)",
+        "tonalRamp": [
+          "#0d0a0b",
+          "#2a2325",
+          "#4b3e41",
+          "#6e5c60",
+          "#8f7d81",
+          "#b0a0a4",
+          "#d1c6c8",
+          "#f2edee"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name on Welcome only; the degree suffix drops to weight 300 in Pencil Grey."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Page title on each inner page (Research, Publications, About Me)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section heads (Funding, Training, Selected honors, Mentorship, Research prose sections), balanced wrap."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The introduction under the name, and the research statement under the Research title."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose, bio, dated-list, publication and highlight entries; Bootstrap's body font and size map here."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "Masthead name; the degree suffix in weight 400 Pencil Grey."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tabs, position and affiliation block, action row, CV button."
+      },
+      "label-sm": {
+        "displayName": "Label Small",
+        "purpose": "Dated-list dates, publication numerals and key, DOI links, skip link, footer (tabular figures)."
+      },
+      "year": {
+        "displayName": "Year",
+        "purpose": "Publication year labels: the one heading the sans sets, because it is only a date."
+      }
+    },
+    "shadows": [
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 0.25rem rgba(155, 27, 48, 0.5)",
+        "purpose": "Bootstrap button focus ring derived from --bs-btn-focus-shadow-rgb; the only box-shadow in the system. Not elevation."
+      }
+    ],
+    "motion": [
+      {
+        "name": "canvas-fade-in",
+        "value": "opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Bacterium canvas entrance. Removed under prefers-reduced-motion."
+      },
+      {
+        "name": "link-state",
+        "value": "color 0.2s ease, text-decoration-color 0.2s ease",
+        "purpose": "Link hover: deepen text, strengthen underline."
+      },
+      {
+        "name": "tab-state",
+        "value": "color 0.2s ease, border-color 0.2s ease",
+        "purpose": "Tab hover: text to accent, 2px underline at 40% accent."
+      },
+      {
+        "name": "button-press",
+        "value": "translateY(1px)",
+        "purpose": "CV button :active nudge."
+      },
+      {
+        "name": "cell-run",
+        "value": "mean 7s (exponential), 0.16 body lengths/s, OU-noise turn rate (tau 1.6s, sigma 0.09 rad/s), bundle eases in with tau 0.45s",
+        "purpose": "Run phase of run-and-tumble."
+      },
+      {
+        "name": "cell-tumble",
+        "value": "max(exp mean 1.1s, 0.9s per radian of turn) clamped 0.9s-3.2s, ~68 degree smootherstep turn, speed eases to 8% (tau 0.45s), bundle splays with tau 0.2s, wave phase integrated",
+        "purpose": "Tumble phase; steers back toward the viewport centre when the cell leaves the central region."
+      },
+      {
+        "name": "cell-reduced-motion",
+        "value": "paused; 30 steps of 1/30s simulated before first paint",
+        "purpose": "Still frame in a natural bundled pose under prefers-reduced-motion; follows live changes to the setting."
+      },
+      {
+        "name": "cell-pause",
+        "value": "footer text button: Pause the bacterium / Let it swim",
+        "purpose": "User pause control, revealed only when the script runs."
+      },
+      {
+        "name": "cell-hidden-tab",
+        "value": "cancelAnimationFrame on visibilitychange hidden; resume on visible",
+        "purpose": "No animation while the tab is hidden."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tiny-max",
+        "value": "24rem"
+      },
+      {
+        "name": "mobile-max",
+        "value": "40rem"
+      },
+      {
+        "name": "sm",
+        "value": "576px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "992px"
+      },
+      {
+        "name": "xl",
+        "value": "1200px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "CV Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single filled button: the CV link, with an inline document icon.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3.75 1.75h5.5l3 3v9.5h-8.5z\"/><path d=\"M9.25 1.75v3h3M6 8.25h4M6 11h4\"/></svg>View CV (PDF)</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 0.55em; background: #9b1b30; border: 1px solid #9b1b30; color: #fdfcfb; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; font-weight: 600; font-size: 1rem; line-height: 1.5; padding: 0.7rem 1.15rem; border-radius: 3px; text-decoration: none; transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out; } .ds-btn-primary svg { width: 1em; height: 1em; flex: none; } .ds-btn-primary:hover { background: #7a1325; border-color: #7a1325; } .ds-btn-primary:focus-visible { outline: 0; box-shadow: 0 0 0 0.25rem rgba(155, 27, 48, 0.5); } .ds-btn-primary:active { background: #7a1325; border-color: #7a1325; transform: translateY(1px); }"
+    },
+    {
+      "name": "Link",
+      "kind": "custom",
+      "refersTo": "link",
+      "description": "Inline crimson link with a soft underline that strengthens on hover.",
+      "html": "<p class=\"ds-body\">Grants and publications are listed in the <a class=\"ds-link\" href=\"#\">CV</a>.</p>",
+      "css": ".ds-body { font-family: 'Source Serif 4', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; font-size: 1.125rem; line-height: 1.6; color: #1b1917; } .ds-link { color: #9b1b30; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, #9b1b30 40%, transparent); transition: color 0.2s ease, text-decoration-color 0.2s ease; } .ds-link:hover { color: #7a1325; text-decoration-color: currentColor; } .ds-link:focus-visible { outline: 2px solid #9b1b30; outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Motion Toggle",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "Unpadded text button in the footer that pauses or resumes the bacterium.",
+      "html": "<p class=\"ds-foot\">Behind this page, an <i>E.&nbsp;coli</i> cell swims by run-and-tumble. <button type=\"button\" class=\"ds-btn-text\">Pause the bacterium</button></p>",
+      "css": ".ds-foot { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; font-size: 0.875rem; line-height: 1.5; color: #5d5754; margin: 0; } .ds-btn-text { background: none; border: 0; padding: 0; font: inherit; line-height: inherit; vertical-align: baseline; color: #9b1b30; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, #9b1b30 40%, transparent); cursor: pointer; } .ds-btn-text:hover { color: #7a1325; text-decoration-color: currentColor; } .ds-btn-text:focus-visible { outline: 0; box-shadow: 0 0 0 0.25rem rgba(155, 27, 48, 0.5); }"
+    },
+    {
+      "name": "Masthead",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Serif wordmark and four sans underline tabs over a hairline, spanning the page; the current tab is ink with a 2px crimson underline.",
+      "html": "<header class=\"ds-mast\"><a class=\"ds-wordmark\" href=\"#\">Taylor Nye<span class=\"ds-deg\">, Ph.D.</span></a><nav aria-label=\"Main\"><ul class=\"ds-tabs\"><li><a href=\"#\">Welcome</a></li><li><a href=\"#\">Research</a></li><li><a href=\"#\" class=\"ds-active\" aria-current=\"page\">Publications</a></li><li><a href=\"#\">About Me</a></li></ul></nav></header>",
+      "css": ".ds-mast { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1.5rem; border-bottom: 1px solid #e7e1de; max-width: 40rem; background: #fdfcfb; } .ds-wordmark { font-family: 'Source Serif 4', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; font-size: 1.125rem; font-weight: 500; letter-spacing: -0.005em; color: #1b1917; text-decoration: none; padding-bottom: 0.6rem; } .ds-deg { font-weight: 400; color: #5d5754; } .ds-mast nav { margin-left: auto; } .ds-tabs { display: flex; gap: 1.5rem; list-style: none; margin: 0 0 -1px; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; font-size: 1rem; } .ds-tabs a { display: block; padding: 0.6rem 0; color: #5d5754; text-decoration: none; border-bottom: 2px solid transparent; transition: color 0.2s ease, border-color 0.2s ease; } .ds-tabs a:hover, .ds-tabs a:focus-visible { color: #9b1b30; border-bottom-color: color-mix(in srgb, #9b1b30 40%, transparent); } .ds-tabs a:focus-visible { outline: 2px solid #9b1b30; outline-offset: 3px; border-radius: 2px; } .ds-tabs a.ds-active { color: #1b1917; font-weight: 500; border-bottom-color: #9b1b30; }"
+    },
+    {
+      "name": "Name Block",
+      "kind": "custom",
+      "description": "Display name with a light degree suffix, then the sans role and affiliation block.",
+      "html": "<header class=\"ds-head\"><h1 class=\"ds-display\">Taylor Nye<span class=\"ds-degree\">, Ph.D.</span></h1><p class=\"ds-role\"><strong>Senior Research Scientist</strong>Molecular Microbiology and Microbial Pathogenesis<br>Washington University in St.&nbsp;Louis</p></header>",
+      "css": ".ds-display { font-family: 'Source Serif 4', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; font-weight: 500; font-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem); line-height: 1.02; letter-spacing: -0.025em; font-variation-settings: 'opsz' 60; color: #1b1917; margin: 0; } .ds-degree { font-weight: 300; color: #5d5754; } .ds-role { margin: 1.5rem 0 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; font-size: 1rem; line-height: 1.5; color: #5d5754; } .ds-role strong { display: block; font-weight: 600; color: #1b1917; }"
+    },
+    {
+      "name": "Ruled Section",
+      "kind": "card",
+      "description": "A new movement of the page: 1px hairline above, serif headline, serif body. Not a card; no fill or shadow.",
+      "html": "<section class=\"ds-section\"><h2 class=\"ds-h2\">Training</h2><p class=\"ds-p\">I moved to Washington University in St.&nbsp;Louis in 2020 as a postdoctoral fellow.</p></section>",
+      "css": ".ds-section { margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid #e7e1de; max-width: 40rem; } .ds-h2 { font-family: 'Source Serif 4', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; font-weight: 500; font-size: clamp(1.25rem, 1.12rem + 0.5vw, 1.4375rem); letter-spacing: -0.01em; text-wrap: balance; color: #1b1917; margin: 0 0 1.5rem; } .ds-p { font-family: 'Source Serif 4', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; font-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.1875rem); line-height: 1.6; text-wrap: pretty; color: #1b1917; margin: 0; }"
+    },
+    {
+      "name": "Dated List",
+      "kind": "custom",
+      "description": "Shared list for Funding, Training, Selected honors and Mentorship: sans tabular dates in grey, serif entries, place or detail after a middle dot.",
+      "html": "<dl class=\"ds-dl\"><dt>2020–2025</dt><dd>Postdoctoral Fellow, Molecular Microbiology and Microbial Pathogenesis <span class=\"ds-where\">· Washington University in St.&nbsp;Louis</span></dd><dt>2015</dt><dd>B.S., Microbiology, Highest Honors <span class=\"ds-where\">· University of Michigan</span></dd></dl>",
+      "css": ".ds-dl { display: grid; grid-template-columns: 1fr 3fr; gap: 0.6rem 1.5rem; margin: 0; max-width: 40rem; } .ds-dl dt { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; font-size: 0.875rem; font-weight: 400; color: #5d5754; font-variant-numeric: tabular-nums; padding-top: 0.2em; } .ds-dl dd { margin: 0; font-family: 'Source Serif 4', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; font-size: 1.125rem; line-height: 1.6; color: #1b1917; } .ds-where { color: #5d5754; }"
+    },
+    {
+      "name": "Publication List",
+      "kind": "custom",
+      "refersTo": "doi-link",
+      "description": "A year label in the sans, then a reversed numbered list with hanging grey numerals; own name bold, mentees underlined, journal italic, sans crimson DOI.",
+      "html": "<section class=\"ds-year\"><h2>2024</h2><ol class=\"ds-pubs\" reversed start=\"15\"><li><u>Zou&nbsp;Z</u>, Singh&nbsp;P, <b>Nye&nbsp;TM</b>, Caparon&nbsp;MG. <span class=\"ds-title\">Dihydrothiazolo ring-fused 2&#8209;pyridone antimicrobial compounds treat <i>Streptococcus pyogenes</i> skin and soft tissue infection.</span> <cite>Sci. Adv.</cite> <a class=\"ds-doi\" href=\"#\">doi:10.1126/sciadv.adn7979</a></li></ol></section>",
+      "css": ".ds-year { max-width: 40rem; padding-left: 2.25rem; } .ds-year h2 { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; font-size: 0.875rem; font-weight: 600; color: #5d5754; font-variant-numeric: tabular-nums; margin: 0 0 1rem -2.25rem; padding-left: 2.25rem; } .ds-pubs { margin: 0 0 0 -2.25rem; padding-left: 2.25rem; font-family: 'Source Serif 4', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; font-size: 1.125rem; line-height: 1.6; color: #1b1917; } .ds-pubs li { padding-left: 0.25rem; margin-bottom: 1.5rem; } .ds-pubs li::marker { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; font-size: 0.875rem; color: #5d5754; font-variant-numeric: tabular-nums; } .ds-pubs b { font-weight: 600; } .ds-pubs u { text-decoration-thickness: 1px; text-underline-offset: 0.18em; } .ds-pubs cite { font-style: italic; } .ds-doi { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; font-size: 0.875rem; overflow-wrap: anywhere; color: #9b1b30; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, #9b1b30 40%, transparent); transition: color 0.2s ease, text-decoration-color 0.2s ease; } .ds-doi:hover { color: #7a1325; text-decoration-color: currentColor; }"
+    },
+    {
+      "name": "Profile Row",
+      "kind": "custom",
+      "refersTo": "headshot",
+      "description": "About Me only: a square 13rem headshot with 3px corners and a crimson-wash placeholder beside the sans role block.",
+      "html": "<div class=\"ds-profile\"><div class=\"ds-shot\" role=\"img\" aria-label=\"Headshot placeholder\"></div><p class=\"ds-role\"><strong>Taylor Nye, Ph.D.</strong>Senior Research Scientist<br>Washington University in St.&nbsp;Louis<br><a href=\"#\">email</a></p></div>",
+      "css": ".ds-profile { display: grid; grid-template-columns: minmax(0, 13rem) 1fr; gap: 2.5rem; align-items: end; max-width: 40rem; } .ds-shot { aspect-ratio: 1; border-radius: 3px; background: #f6e6e9; } .ds-role { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; font-size: 1rem; line-height: 1.5; color: #5d5754; } .ds-role strong { display: block; font-weight: 600; color: #1b1917; } .ds-role a { color: #9b1b30; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, #9b1b30 40%, transparent); } .ds-role a:hover { color: #7a1325; text-decoration-color: currentColor; }"
+    },
+    {
+      "name": "Swimming Cell",
+      "kind": "custom",
+      "description": "Static rendering of the signature E. coli motif in its bundled run pose, using the cell tokens.",
+      "html": "<div class=\"ds-cell\"><svg viewBox=\"0 0 320 120\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"#dfc4ca\" stroke-width=\"1.6\" stroke-linecap=\"round\"><path d=\"M150 48 C120 44 100 62 70 56 S30 62 8 58\"/><path d=\"M160 74 C130 78 104 60 74 66 S34 60 10 64\"/><path d=\"M175 46 C140 40 110 54 80 50 S40 54 14 50\"/><path d=\"M185 76 C150 84 112 70 84 72 S44 68 18 72\"/></g><rect x=\"140\" y=\"38\" width=\"170\" height=\"44\" rx=\"22\" fill=\"rgba(246,230,233,0.72)\" stroke=\"#e6cfd4\" stroke-width=\"2\"/><ellipse cx=\"225\" cy=\"60\" rx=\"52\" ry=\"9\" fill=\"none\" stroke=\"#eed9de\" stroke-width=\"1.2\"/></svg></div>",
+      "css": ".ds-cell { background: #fdfcfb; padding: 1rem; } .ds-cell svg { width: 100%; max-width: 320px; height: auto; display: block; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Well-Set Page Under the Microscope",
+    "overview": "The system is the category standard on purpose: a centered page on white paper with text kept to a narrow reading measure, set the way a careful personal researcher site is set, and split across four tabs like a lab site (Welcome, Research, Publications, About Me). The only chrome is a quiet masthead across the page: a serif wordmark on the left, sans underline tabs on the right, a hairline below. There are no cards, no hero banners and no image grids; one near-square headshot appears on About Me only. Hierarchy comes from type alone (a large optical-size serif name or page title, a quiet sans for meta, a serif body), separated by hairline rules and generous vertical space. Ink is near-black and warm; secondary text is a warm grey.\n\nThe single memorable move is biological rather than decorative: one pale, low-contrast E. coli cell drawn on a full-viewport canvas behind the page. It swims by run-and-tumble, its peritrichous flagella bundling behind it on runs and splaying during tumbles. It borrows the crimson accent at wash strength (Gram-negative cells stain pink), so it reads as part of the paper rather than on top of it. It never competes with the text, and the page is complete without it.\n\nDensity is low and the reading measure is narrow. One crimson voice marks the things a visitor should do (open the CV, follow links) and where they are (the current tab's underline).",
+    "keyCharacteristics": [
+      "A single reading column (max 40rem) offset one column from the left on tablet and up, with the masthead at its top on every page.",
+      "Four tabs, one masthead: serif wordmark, sans underline tabs, 1px Hairline below, never wider than the column.",
+      "Source Serif 4 (self-hosted variable font with optical sizing) for everything that is read; the system sans only for meta and actions.",
+      "One deep crimson accent, used only on links, the CV button, the active tab's underline, focus rings and text selection.",
+      "Flat paper: no elevation shadows, no tinted surfaces, hairline rules as the only dividers.",
+      "A canvas-drawn bacterium behind everything, pale, slow, pausable, and still under reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The One Crimson Rule",
+        "body": "The accent marks action and place and nothing else: links, the CV button, the active tab's underline (and its 40% hover underline), focus and selection. It never colors a heading, a rule, a background panel or a decorative mark.",
+        "section": "colors"
+      },
+      {
+        "name": "The Faint Stain Rule",
+        "body": "The bacterium may only use the `cell-*` tokens, all within a few lightness steps of the paper. If the cell is noticeable before the name is read, it is too strong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Serif Reads, Sans Labels Rule",
+        "body": "Anything a visitor reads as prose or a heading is serif. The sans is reserved for meta, dates, tabs and controls; it never sets a heading, with one deliberate exception: a heading that is only a date (the publication years) is a date, so it is sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Italic Species Rule",
+        "body": "Organism names are always italic, with a non-breaking space after an abbreviated genus initial, so \"E. coli\" never breaks between the E and the coli.",
+        "section": "typography"
+      },
+      {
+        "name": "The Unbroken Name Rule",
+        "body": "Hyphenated surnames and chemical names (Flores-Mireles, 2-pyridone) use a non-breaking hyphen, and author initials are joined to surnames with a non-breaking space.",
+        "section": "typography"
+      },
+      {
+        "name": "The Measure Rule",
+        "body": "The page is wide, but text never is: no running paragraph exceeds the 42rem measure, and extra width goes to the side column and to margins the bacterium can swim through, never to longer lines.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Paper Rule",
+        "body": "Separation is made with space first and a 1px Hairline rule second. Never with a shadow, a card, or a background fill.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep running text to the 42rem measure inside the centered 70rem page, with headings, years and the headshot in the side column from `lg` up.",
+      "**Do** use the accent only for links, the CV action, the active tab's underline, focus and selection (The One Crimson Rule).",
+      "**Do** open every inner page with a serif Title, and keep the Display size for the name on Welcome.",
+      "**Do** use the shared dated list for anything keyed by a date, and set dates in the sans with tabular figures.",
+      "**Do** read the bacterium's colors from the `--cell-*` custom properties, and keep them within a few lightness steps of the paper.",
+      "**Do** give any motion a still frame under reduced motion, a visible pause control, and a stop when the tab is hidden.",
+      "**Do** separate sections with space and 1px Hairline rules.",
+      "**Do** set organism names in italic with a non-breaking space after the genus initial, and keep hyphenated names on one line with non-breaking hyphens."
+    ],
+    "donts": [
+      "**Don't** add a second navigation, a full-width bar, a dropdown or icons to the masthead; one quiet row of tabs is the whole chrome.",
+      "**Don't** add cards, hero banners or image grids; the one image is the headshot on About Me.",
+      "**Don't** use elevation shadows or tinted panels; the page is flat paper (the accent-tinted focus ring is the only box-shadow).",
+      "**Don't** set headings in the sans (date-only year labels excepted) or color them with the accent.",
+      "**Don't** stretch running text past the 42rem measure to fill the wide page; give the width to the side column and the margins.",
+      "**Don't** make the bacterium faster, larger, darker or interactive; it must never compete with the text."
+    ]
+  }
+}
