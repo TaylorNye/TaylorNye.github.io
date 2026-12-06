@@ -143,6 +143,7 @@ body {
     grid-column: 2;
   }
   .split > h2,
+  .split > .split-side,
   .split > picture {
     grid-column: 1;
     grid-row: 1 / span 20;
@@ -498,6 +499,16 @@ h2 {
 }
 .profile .role {
   margin: var(--space-3) 0 0;
+}
+.split-side {
+  background: var(--paper); /* gives .side-logo's multiply blend a backdrop */
+}
+.side-logo {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: var(--space-3) 0 var(--space-4);
+  mix-blend-mode: multiply; /* JPG has a white box; blend it into the paper */
 }
 .headshot {
   display: block;

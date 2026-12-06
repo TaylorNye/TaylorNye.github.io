@@ -99,14 +99,24 @@ test("publications.html lists all 19 papers, numbered 19 down to 1", () => {
   assert.equal(expected, 0);
 });
 
-test("publications.html: every paper but the accepted one links a DOI", () => {
+test("publications.html: every paper links a DOI", () => {
   const html = read("publications.html");
   const items = [...html.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1]);
   const withDoi = items.filter((i) => /href="https:\/\/doi\.org\/10\.\d+\/[^"]+"/.test(i));
-  const accepted = items.filter((i) => /Accepted\./.test(i));
-  assert.equal(accepted.length, 1);
-  assert.equal(withDoi.length, items.length - accepted.length);
+  assert.equal(withDoi.length, items.length);
+  assert.doesNotMatch(html, /Accepted\./);
   assert.ok(html.includes("10.1073/pnas.2210912119"), "uses the corrected PNAS DOI");
+  assert.ok(html.includes("10.1073/pnas.2533746123"), "lac operon paper links its PNAS DOI");
+});
+
+test("index.html: lac operon highlight links its published DOI", () => {
+  const html = read("index.html");
+  assert.ok(html.includes('href="https://doi.org/10.1073/pnas.2533746123"'));
+  assert.doesNotMatch(html, /accepted/);
+});
+
+test("research.html: regulators heading uses the reviewer's wording", () => {
+  assert.match(read("research.html"), /<h2 id="regulators-heading">Identifying novel virulence regulators using CaTNAPP<\/h2>/);
 });
 
 test("about.html shows the headshot with alt text and fixed dimensions", () => {
@@ -132,4 +142,70 @@ test("index.html shows recent highlights instead of a tab directory", () => {
   assert.doesNotMatch(html, /class="directory/);
   const items = html.match(/<ul class="highlights[\s\S]*?<\/ul>/)[0].match(/<li class="col">/g);
   assert.equal(items.length, 3);
+});
+
+test("index.html: third highlight is the Bay Area Lyme Foundation funding", () => {
+  const html = read("index.html");
+  const list = html.match(/<ul class="highlights[\s\S]*?<\/ul>/)[0];
+  assert.match(list, /href="https:\/\/www\.bayarealyme\.org\/about\/our-impact\/"/);
+  assert.doesNotMatch(list, /Poster Award/);
+});
+
+test("research.html: CaTNAPP logo sits under the regulators heading", () => {
+  const html = read("research.html");
+  const side = html.match(/<div class="split-side">([\s\S]*?)<\/div>/);
+  assert.ok(side, "heading and logo share the side column");
+  assert.match(side[1], /<h2 id="regulators-heading">[\s\S]*<img class="side-logo"/);
+  const img = side[1].match(/<img class="side-logo"[^>]*>/)[0];
+  assert.match(img, /src="assets\/img\/catnapp-logo\.jpg"/);
+  assert.match(img, /width="180" height="107"/);
+  assert.match(img, /alt="CaTNAPP logo[^"]*"/);
+  assert.ok(existsSync(join(root, "assets/img/catnapp-logo.jpg")));
+});
+
+test("about.html: bio uses the reviewer's text and drops the old postdoc paragraph", () => {
+  const html = read("about.html");
+  const bio = html.match(/<div class="prose bio">([\s\S]*?)<\/div>/)[1];
+  assert.equal((bio.match(/<p>/g) || []).length, 2);
+  assert.match(bio, /microbe enthusiast/);
+  assert.match(bio, /multidrug-resistant/, "typo muItidrug fixed");
+  assert.match(bio, /Lola \(fur baby\)/);
+  assert.doesNotMatch(bio, /Keck/);
+});
+
+test("research.html: CaTNAPP section explains the method", () => {
+  const html = read("research.html");
+  const section = html.match(/aria-labelledby="regulators-heading">([\s\S]*?)<\/section>/)[1];
+  assert.doesNotMatch(section, /<strong>/, "lead-in folded into the heading");
+  assert.match(section, /Cas9-Targeted Nucleoid Associated Protein Pulldown/);
+  assert.match(section, /mass spectrometry/);
+  assert.doesNotMatch(section, /Bay Area Lyme Foundation/);
+  assert.doesNotMatch(section, /interestand|excisethe|thenadded|issuesassociated|arethen/);
+});
+
+test("research.html: Michigan section continues into the postdoc story", () => {
+  const html = read("research.html");
+  const section = html.match(/aria-labelledby="methylation-heading">([\s\S]*?)<\/section>/)[1];
+  assert.equal((section.match(/<p>/g) || []).length, 3);
+  assert.match(section, /QureTech Biology/);
+  assert.match(section, /sequential re-catheterization/);
+  assert.match(section, /these experiences shaped my current research/);
+  assert.doesNotMatch(section, /Univeristy/);
+});
+
+test("research.html: section headings use the reviewer's wording", () => {
+  const html = read("research.html");
+  assert.match(html, /<h2 id="methylation-heading">Where it started: Bacterial gene regulation and the AMR crisis<\/h2>/);
+  assert.match(html, /<h2 id="resistance-heading">Applications of CaTNAPP and the development of antibiotic-sparing therapeutics<\/h2>/);
+});
+
+test("research.html: CaTNAPP applications section describes UPEC and Borrelia work", () => {
+  const html = read("research.html");
+  const section = html.match(/aria-labelledby="resistance-heading">([\s\S]*?)<\/section>/)[1];
+  assert.equal((section.match(/<p>/g) || []).length, 3);
+  assert.match(section, /over a dozen putative\s+regulators/);
+  assert.match(section, /anti-virulence therapeutics/);
+  assert.match(section, /<i>Borrelia burgdorferi<\/i>/);
+  assert.doesNotMatch(section, /QureTech/);
+  assert.doesNotMatch(section, /regulates evades/);
 });
