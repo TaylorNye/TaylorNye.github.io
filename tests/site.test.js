@@ -173,6 +173,15 @@ test("about.html: bio uses the reviewer's text and drops the old postdoc paragra
   assert.doesNotMatch(bio, /Keck/);
 });
 
+test("about.html: Training lists the Senior Research Scientist position first", () => {
+  const html = read("about.html");
+  const training = html.match(/aria-labelledby="training-heading">([\s\S]*?)<\/section>/)[1];
+  const firstDt = training.match(/<dt[^>]*>([^<]*)<\/dt>\s*<dd[^>]*>([\s\S]*?)<\/dd>/);
+  assert.equal(firstDt[1], "2025–present");
+  assert.match(firstDt[2], /^Senior Research Scientist, Molecular Microbiology and Microbial Pathogenesis/);
+  assert.match(firstDt[2], /Washington University in St\.&nbsp;Louis/);
+});
+
 test("research.html: CaTNAPP section explains the method", () => {
   const html = read("research.html");
   const section = html.match(/aria-labelledby="regulators-heading">([\s\S]*?)<\/section>/)[1];
