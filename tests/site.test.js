@@ -218,3 +218,17 @@ test("research.html: CaTNAPP applications section describes UPEC and Borrelia wo
   assert.doesNotMatch(section, /QureTech/);
   assert.doesNotMatch(section, /regulates evades/);
 });
+
+test("publications.html: year headers are enlarged (at least 1.25rem)", () => {
+  const css = read("assets/css/site.css");
+  const rule = css.match(/\n\.pub-year h2 \{([^}]*)\}/);
+  assert.ok(rule, "has a .pub-year h2 rule");
+  const size = rule[1].match(/font-size:\s*clamp\(([\d.]+)rem/);
+  assert.ok(size, "year header font-size is a rem clamp()");
+  assert.ok(Number(size[1]) >= 1.25, `min size ${size[1]}rem should be >= 1.25rem`);
+});
+
+test("publications.html: year headers use the black ink color", () => {
+  const rule = read("assets/css/site.css").match(/\n\.pub-year h2 \{([^}]*)\}/);
+  assert.match(rule[1], /color:\s*var\(--ink\);/);
+});
